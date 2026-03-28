@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KasumiHub 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Quicksand&display=swap" rel="stylesheet">
+
+<style>
+/* General */
+body {
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    text-align: center;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #ffe4f0, #fff0f5);
+}
+
+/* Containers */
+.container {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* Headings */
+h1 { color: #ff4da6; font-size: 3em; }
+h2 { color: #ff69b4; font-size: 2em; margin-bottom:10px; }
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.9);
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 20px;
+    box-shadow: 0px 4px 15px rgba(255,105,180,0.3);
+    max-width: 600px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0px 8px 25px rgba(255,105,180,0.5);
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(45deg, #ff99cc, #ff66b3);
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 4px 15px rgba(255,105,180,0.6);
+}
+
+/* Form labels */
+label { font-weight: bold; display: block; margin-top: 15px; margin-bottom:5px; }
+
+/* Form inputs */
+input, textarea, select {
+    width: 95%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ffb6c1;
+}
+
+/* Social icons */
+.socials button {
+    width: 80px;
+    height: 50px;
+    padding: 0;
+    border-radius: 15px;
+    margin: 5px;
+    font-size: 18px;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    z-index: 999;
+    text-align: center;
+}
+.popup button { margin-top:15px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>💖 KasumiHub 💖</h1>
+
+<!-- Discord CTA -->
+<div style="margin-top:20px;">
+<a href="https://discord.gg/YQjekURUxs" target="_blank">
+<button style="font-size:18px; padding:18px 25px; border-radius:20px;">💬 Join My Discord 💖</button>
+</a>
+</div>
+
+<!-- About Me -->
+<div class="card">
+<h2>💖 About Me 💖</h2>
+<p>💖 Hi! I’m VtuberKasumii! 💖<br>
+Welcome to my cozy corner of the internet! I’m a passionate Vtuber who loves gaming, streaming, and making new friends in the community. Whether we’re adventuring through games, chatting on Discord, or sharing laughs on Twitch and YouTube, I’m always excited to connect with you!</p>
+</div>
+
+<!-- Socials -->
+<div class="socials">
+<button onclick="showPopup('YouTube')">🎥 YouTube</button>
+<button onclick="showPopup('Twitch')">🎮 Twitch</button>
+</div>
+
+<!-- Collab Rules -->
+<div class="card">
+<h2>💖 Collab Rules & Requirements 💖</h2>
+<ul>
+<li>You must be 18 years or older to collab with me.</li>
+<li>You must have at least 1,000 followers on YouTube, Twitch, or another platform.</li>
+<li>You must provide at least one active social media link.</li>
+<li>You must own the game you want to play, or be willing to gift it if I do not own it.</li>
+<li>You must fill out all required fields in the collab form completely and honestly.</li>
+<li>You must provide your availability, including date, time, and time zone.</li>
+<li>You must be respectful, friendly, and match the fun, chaotic-cute vibe of my streams.</li>
+<li>Not all collabs are guaranteed. I reserve the right to decline any collab request at my discretion.</li>
+<li>Collabs must fit my schedule. I may suggest a different date or time.</li>
+<li>All content must be stream-safe. No illegal, offensive, or NSFW content unless discussed beforehand.</li>
+</ul>
+<p><strong>Minimum Requirement: 1,000 followers</strong></p>
+</div>
+
+<!-- Collab Form -->
+<div class="card" id="collabCard">
+<h2>🎀 Collab Request</h2>
+<form id="collabForm">
+<label for="name">Name</label>
+<input type="text" id="name" required>
+
+<label for="game">Game</label>
+<input type="text" id="game" required>
+
+<label for="followers">Followers (min 1000)</label>
+<input type="number" id="followers" required>
+
+<label for="social">Social Link</label>
+<input type="text" id="social" required>
+
+<label for="contactMethod">Contact Method</label>
+<select id="contactMethod" required>
+<option value="">Select</option>
+<option>Discord</option>
+<option>Twitter</option>
+<option>Email</option>
+<option>Other</option>
+</select>
+
+<label for="contactInfo">Contact Info</label>
+<input type="text" id="contactInfo" placeholder="Please enter your contact info based on your selected method" required>
+
+<label for="date">Date</label>
+<input type="date" id="date" required>
+
+<label for="time">Time</label>
+<input type="time" id="time" required>
+
+<label for="timezone">Timezone</label>
+<select id="timezone" required>
+<option value="">Select</option>
+<option>EST</option>
+<option>CST</option>
+<option>MST</option>
+<option>PST</option>
+<option>UTC</option>
+</select>
+
+<label for="ageConfirm">18+?</label>
+<select id="ageConfirm" required>
+<option value="">Select</option>
+<option>Yes</option>
+<option>No</option>
+</select>
+
+<label>
+<input type="checkbox" required>
+I have read and agree to the collab rules and understand that collabs are not guaranteed 💖
+</label>
+
+<button type="submit">Submit</button>
+</form>
+</div>
+
+<!-- Business Form -->
+<div class="card">
+<h2>📄 Business Inquiry</h2>
+<form id="bizForm">
+<label for="bizName">Name / Company</label>
+<input type="text" id="bizName" required>
+
+<label for="email">Email</label>
+<input type="email" id="email" required>
+
+<label for="brand">Brand</label>
+<input type="text" id="brand" required>
+
+<label for="budget">Budget</label>
+<input type="text" id="budget" required>
+
+<label for="details">Details</label>
+<textarea id="details" required></textarea>
+
+<button type="submit">Submit</button>
+</form>
+</div>
+
+<!-- Support -->
+<div class="card">
+<h2>💖 Support Kasumii 💖</h2>
+<p>You can support me via PayPal: <strong>quenbella360@gmail.com</strong></p>
+</div>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="socialPopup">
+<p id="popupText"></p>
+<button onclick="closePopup()">Close</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+// Social popup
+function showPopup(name){
+    document.getElementById('popupText').innerText = name;
+    document.getElementById('socialPopup').style.display = 'block';
+}
+function closePopup(){
+    document.getElementById('socialPopup').style.display = 'none';
+}
+
+// Collab form dynamic contact placeholder
+document.getElementById("contactMethod").onchange=function(){
+    let input=document.getElementById("contactInfo");
+    let val=this.value;
+    if(val==="Discord") input.placeholder="Discord username";
+    if(val==="Twitter") input.placeholder="Twitter handle";
+    if(val==="Email") input.placeholder="Email address";
+    if(val==="Other") input.placeholder="Other contact";
+};
+
+// EmailJS init
+emailjs.init("FjjTP2VZTqd2Uxvbt");
+
+// Collab Form Submit
+document.getElementById("collabForm").onsubmit=function(e){
+    e.preventDefault();
+    let followers=document.getElementById("followers").value;
+    if(followers<1000){ alert("Minimum 1,000 followers"); return; }
+    let inputs=this.querySelectorAll("input, select, textarea");
+    let templateParams={
+        name: inputs[0].value,
+        game: inputs[1].value,
+        followers: inputs[2].value,
+        social: inputs[3].value,
+        contact_method: inputs[4].value,
+        contact_info: inputs[5].value,
+        date: inputs[6].value,
+        time: inputs[7].value,
+        timezone: inputs[8].value,
+        age_confirm: inputs[9].value
+    };
+    emailjs.send("service_dsf7tfs","template_rpbw52e",templateParams)
+    .then(()=>{ alert("💖 Thank you for your collab request! 💖"); this.reset(); }, function(error){ alert("Failed to send. Please try again."); console.log(error); });
+};
+
+// Business Form Submit
+document.getElementById("bizForm").onsubmit=function(e){
+    e.preventDefault();
+    let inputs=this.querySelectorAll("input, select, textarea");
+    let templateParams={
+        name: inputs[0].value,
+        email: inputs[1].value,
+        brand: inputs[2].value,
+        budget: inputs[3].value,
+        details: inputs[4].value
+    };
+    emailjs.send("service_dsf7tfs","template_u96a5od",templateParams)
+    .then(()=>{ alert("💖 Thank you for your business inquiry! 💖"); this.reset(); }, function(error){ alert("Failed to send. Please try again."); console.log(error); });
+};
+</script>
+</body>
+</html>
